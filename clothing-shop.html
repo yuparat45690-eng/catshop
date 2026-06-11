@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON BRUN — ร้านเสื้อผ้าออนไลน์</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-white: #FAF7F2;
+    --cream: #EDE8DF;
+    --cream-dark: #DDD5C8;
+    --brown-light: #C4A882;
+    --brown: #6B4C35;
+    --brown-mid: #8B6249;
+    --brown-dark: #3D2B1F;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --text-main: #2C1E14;
+    --text-mid: #6B5A4E;
+    --text-soft: #A08C7E;
+    --white: #FFFFFF;
+    --shadow: rgba(61,43,31,0.10);
+    --shadow-strong: rgba(61,43,31,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  /* === HEADER === */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--brown-dark);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--cream); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; display: block; margin-top: -4px; }
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a {
+    color: var(--cream); font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+  .header-actions { display: flex; gap: 16px; align-items: center; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--cream); font-size: 1.2rem; padding: 4px;
+    transition: color 0.2s;
+  }
+  .icon-btn:hover { color: var(--gold); }
+  .cart-badge {
+    background: var(--gold); color: var(--brown-dark);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 0.65rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: -8px; margin-top: -10px; vertical-align: top;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown) 60%, var(--brown-mid) 100%);
+    min-height: 520px;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 60px 80px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+  .hero-content { position: relative; max-width: 560px; }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.6rem; font-weight: 700; line-height: 1.1;
+    color: var(--warm-white); margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    font-size: 1.05rem; color: var(--cream-dark);
+    margin-bottom: 36px; font-weight: 300; line-height: 1.75;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--brown-dark);
+    padding: 14px 36px; border: none; border-radius: 2px;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    padding: 13px 32px; border: 1.5px solid var(--cream-dark); border-radius: 2px;
+    font-weight: 500; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    margin-left: 14px; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; right: 80px; bottom: 60px;
+    display: flex; gap: 40px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold); display: block;
+  }
+  .hero-stat .label { font-size: 0.75rem; color: var(--cream-dark); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* === BANNER STRIP === */
+  .banner-strip {
+    background: var(--gold); color: var(--brown-dark);
+    text-align: center; padding: 10px;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+
+  /* === SECTION HEADERS === */
+  .section { padding: 60px 60px; }
+  .section-header { margin-bottom: 40px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .section-header .left {}
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--brown-dark); line-height: 1.2;
+  }
+  .section-subtitle { font-size: 0.9rem; color: var(--text-soft); margin-top: 6px; }
+  .see-all {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--brown); text-decoration: none; border-bottom: 1.5px solid var(--brown-light);
+    padding-bottom: 2px; transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .see-all:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* === LOT TABS === */
+  .lot-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .lot-tab {
+    padding: 8px 20px; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; border: 1.5px solid var(--cream-dark);
+    background: var(--white); color: var(--text-mid);
+    transition: all 0.2s;
+  }
+  .lot-tab.active, .lot-tab:hover {
+    background: var(--brown-dark); color: var(--gold); border-color: var(--brown-dark);
+  }
+
+  /* === PRODUCT GRID === */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  /* === PRODUCT CARD === */
+  .product-card {
+    background: var(--white); border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: transform 0.22s, box-shadow 0.22s;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 28px var(--shadow-strong); }
+
+  .card-img {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-img-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    transition: transform 0.35s;
+  }
+  .product-card:hover .card-img-inner { transform: scale(1.07); }
+
+  .badge {
+    position: absolute; top: 12px; left: 12px;
+    padding: 4px 10px; border-radius: 2px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .badge-new { background: var(--brown-dark); color: var(--gold); }
+  .badge-sale { background: #C0392B; color: #fff; }
+  .badge-hot { background: var(--gold); color: var(--brown-dark); }
+  .badge-lot {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--white); color: var(--brown);
+    border: 1.5px solid var(--brown-light);
+    padding: 3px 9px; border-radius: 2px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  }
+
+  .wishlist-btn {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(255,255,255,0.9); border: none; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: background 0.2s, transform 0.15s;
+    opacity: 0;
+  }
+  .product-card:hover .wishlist-btn { opacity: 1; }
+  .wishlist-btn:hover { background: var(--gold-light); transform: scale(1.1); }
+
+  .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .card-lot { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .card-name { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 6px; line-height: 1.3; }
+  .card-desc { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 10px; line-height: 1.5; flex: 1; }
+  .card-sizes { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+  .size-tag {
+    font-size: 0.68rem; font-weight: 600; padding: 2px 7px;
+    border: 1px solid var(--cream-dark); border-radius: 2px;
+    color: var(--text-mid);
+  }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-price { display: flex; flex-direction: column; }
+  .price-now { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--brown); }
+  .price-old { font-size: 0.8rem; color: var(--text-soft); text-decoration: line-through; }
+  .add-cart {
+    background: var(--brown-dark); color: var(--gold);
+    border: none; border-radius: 2px;
+    padding: 8px 14px; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .add-cart:hover { background: var(--brown); }
+
+  /* === LOT SECTION DIVIDER === */
+  .lot-divider {
+    background: var(--cream);
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0;
+  }
+  .lot-divider-info {}
+  .lot-divider-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 700; color: var(--brown-dark);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .lot-divider-title .lot-num {
+    background: var(--brown-dark); color: var(--gold);
+    border-radius: 2px; padding: 4px 12px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+  }
+  .lot-divider-meta { font-size: 0.82rem; color: var(--text-soft); margin-top: 4px; }
+  .lot-divider-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+    text-align: right;
+  }
+  .lot-divider-count span { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500; color: var(--text-soft); display: block; }
+
+  /* === CATEGORIES === */
+  .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .cat-card {
+    background: var(--cream); border-radius: 3px; padding: 24px 16px;
+    text-align: center; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .cat-card:hover { border-color: var(--brown-light); background: var(--white); transform: translateY(-3px); }
+  .cat-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+  .cat-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 3px; }
+  .cat-count { font-size: 0.75rem; color: var(--text-soft); }
+
+  /* === FEATURES === */
+  .features-bar {
+    background: var(--brown-dark);
+    padding: 28px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .feature { display: flex; align-items: center; gap: 14px; }
+  .feature-icon { font-size: 1.6rem; }
+  .feature-text {}
+  .feature-title { font-size: 0.85rem; font-weight: 600; color: var(--cream); }
+  .feature-sub { font-size: 0.75rem; color: var(--text-soft); }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--brown-dark);
+    border-top: 2px solid var(--gold);
+    padding: 48px 60px 24px;
+    color: var(--cream-dark);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .footer-desc { font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--brown-mid); background: none; cursor: pointer;
+    color: var(--cream-dark); font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a { color: var(--text-soft); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.78rem; color: var(--text-soft); }
+  .footer-pay { display: flex; gap: 8px; }
+  .pay-badge { background: rgba(255,255,255,0.08); border-radius: 4px; padding: 4px 10px; font-size: 0.72rem; color: var(--cream-dark); font-weight: 600; }
+
+  /* === TOAST === */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    background: var(--brown-dark); color: var(--gold);
+    border: 1.5px solid var(--gold); border-radius: 4px;
+    padding: 14px 22px; font-size: 0.88rem; font-weight: 600;
+    box-shadow: 0 6px 24px var(--shadow-strong);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s cubic-bezier(.34,1.4,.64,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* === SCROLLBAR === */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--brown-light); border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 40px; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero-stats { display: none; }
+    .section { padding: 40px 20px; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .features-bar { grid-template-columns: repeat(2, 1fr); padding: 24px 20px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .lot-divider { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">MAISON BRUN <span>ร้านเสื้อผ้าออนไลน์</span></a>
+  <nav>
+    <a href="#new">สินค้าใหม่</a>
+    <a href="#lots">ล็อคสินค้า</a>
+    <a href="#sale">ลดราคา</a>
+    <a href="#about">เกี่ยวกับเรา</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" title="ค้นหา">🔍</button>
+    <button class="icon-btn" title="บัญชีของฉัน">👤</button>
+    <button class="icon-btn" title="ตะกร้าสินค้า" onclick="showToast('🛒 ตะกร้าสินค้าของคุณ')">
+      🛒<span class="cart-badge" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- BANNER -->
+<div class="banner-strip">✨ จัดส่งฟรีทั่วไทย เมื่อซื้อครบ 599 บาท &nbsp;|&nbsp; ใช้โค้ด BRUN15 ลด 15% สำหรับสมาชิกใหม่ ✨</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">คอลเลกชันใหม่ 2025</div>
+    <h1>สไตล์ที่ใช่<br><em>ทุกโอกาส</em><br>ของคุณ</h1>
+    <p>คัดสรรเสื้อผ้าคุณภาพดี ดีไซน์ทันสมัย<br>ในราคาที่คุ้มค่า อัพเดทล็อคใหม่ทุกสัปดาห์</p>
+    <a href="#lots" class="btn-primary">ดูล็อคสินค้า</a>
+    <a href="#new" class="btn-outline">ของใหม่มาแรง</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">500+</span><span class="label">สินค้า</span></div>
+    <div class="hero-stat"><span class="num">30+</span><span class="label">ล็อคล่าสุด</span></div>
+    <div class="hero-stat"><span class="num">10K+</span><span class="label">ลูกค้า</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="background: var(--white); padding-bottom: 50px;">
+  <div class="section-header">
+    <div class="left">
+      <div class="section-eyebrow">หมวดหมู่</div>
+      <div class="section-title">เลือกช้อปตามสไตล์</div>
+    </div>
+  </div>
+  <div class="cat-grid">
+    <a href="#" class="cat-card"><span class="cat-icon">👗</span><div class="cat-name">เดรส</div><div class="cat-count">142 ชิ้น</div></a>
+    <a href="#" class="cat-card"><span class="cat-icon">👚</span><div class="cat-name">เสื้อเชิ้ต</div><div class="cat-count">98 ชิ้น</div></a>
+    <a href="#" class="cat-card"><span class="cat-icon">👖</span><div class="cat-name">กางเกง</div><div class="cat-count">76 ชิ้น</div></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🧥</span><div class="cat-name">เสื้อกันหนาว</div><div class="cat-count">54 ชิ้น</div></a>
+    <a href="#" class="cat-card"><span class="cat-icon">👒</span><div class="cat-name">เสื้อลำลอง</div><div class="cat-count">115 ชิ้น</div></a>
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+  <div class="feature"><div class="feature-icon">🚚</div><div class="feature-text"><div class="feature-title">จัดส่งรวดเร็ว</div><div class="feature-sub">ส่งทุกวันจันทร์–เสาร์</div></div></div>
+  <div class="feature"><div class="feature-icon">↩️</div><div class="feature-text"><div class="feature-title">คืนสินค้าได้ใน 7 วัน</div><div class="feature-sub">หากสินค้าไม่ตรงตามที่ระบุ</div></div></div>
+  <div class="feature"><div class="feature-icon">🔒</div><div class="feature-text"><div class="feature-title">ชำระเงินปลอดภัย</div><div class="feature-sub">รับทุกวิธีการชำระเงิน</div></div></div>
+  <div class="feature"><div class="feature-icon">💬</div><div class="feature-text"><div class="feature-title">แชทตลอด 24 ชม.</div><div class="feature-sub">ทีมงานพร้อมช่วยเหลือ</div></div></div>
+</div>
+
+<!-- ============================== LOT SECTIONS ============================== -->
+
+<!-- LOT 1 -->
+<div class="lot-divider" id="lots">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num">LOT 01</span> เสื้อผ้าสไตล์เกาหลี — Korean Minimal</div>
+    <div class="lot-divider-meta">🗓 อัพเดท 5 มิ.ย. 68 &nbsp;|&nbsp; ⚡ สินค้าใหม่ล่าสุด เข้าแล้ว!</div>
+  </div>
+  <div class="lot-divider-count">18 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--warm-white); padding-top: 36px;">
+  <div class="product-grid" id="lot1-grid"></div>
+</section>
+
+<!-- LOT 2 -->
+<div class="lot-divider" style="background: var(--white);">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num">LOT 02</span> เดรสทำงาน — Office Chic</div>
+    <div class="lot-divider-meta">🗓 อัพเดท 3 มิ.ย. 68 &nbsp;|&nbsp; 🔥 ขายดีที่สุดในรอบนี้</div>
+  </div>
+  <div class="lot-divider-count">14 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--white); padding-top: 36px;">
+  <div class="product-grid" id="lot2-grid"></div>
+</section>
+
+<!-- LOT 3 -->
+<div class="lot-divider">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num">LOT 03</span> ลำลองวีคเอนด์ — Casual Weekend</div>
+    <div class="lot-divider-meta">🗓 อัพเดท 1 มิ.ย. 68 &nbsp;|&nbsp; 🌸 ใส่สบาย เหมาะทุกวัน</div>
+  </div>
+  <div class="lot-divider-count">22 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--warm-white); padding-top: 36px;">
+  <div class="product-grid" id="lot3-grid"></div>
+</section>
+
+<!-- LOT 4 -->
+<div class="lot-divider" style="background: var(--white);">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num">LOT 04</span> เดรสแฟนซี — Party & Event</div>
+    <div class="lot-divider-meta">🗓 อัพเดท 28 พ.ค. 68 &nbsp;|&nbsp; ✨ เหมาะสำหรับงานพิเศษ</div>
+  </div>
+  <div class="lot-divider-count">10 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--white); padding-top: 36px;">
+  <div class="product-grid" id="lot4-grid"></div>
+</section>
+
+<!-- LOT 5 -->
+<div class="lot-divider">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num">LOT 05</span> เสื้อกันหนาว — Winter Warmth</div>
+    <div class="lot-divider-meta">🗓 อัพเดท 25 พ.ค. 68 &nbsp;|&nbsp; ❄️ ผ้าหนา อุ่นสบาย</div>
+  </div>
+  <div class="lot-divider-count">12 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--warm-white); padding-top: 36px;">
+  <div class="product-grid" id="lot5-grid"></div>
+</section>
+
+<!-- LOT 6 -->
+<div class="lot-divider" style="background: var(--white);" id="sale">
+  <div class="lot-divider-info">
+    <div class="lot-divider-title"><span class="lot-num" style="background:#C0392B; color:#fff;">SALE</span> สินค้าลดราคา — Clearance</div>
+    <div class="lot-divider-meta">🗓 สิ้นสุด 30 มิ.ย. 68 &nbsp;|&nbsp; 🏷 ลดสูงสุด 50% — จำนวนจำกัด!</div>
+  </div>
+  <div class="lot-divider-count" style="color:#C0392B;">16 <span>ชิ้น</span></div>
+</div>
+<section class="section" style="background: var(--white); padding-top: 36px;">
+  <div class="product-grid" id="lot6-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MAISON BRUN</div>
+      <div class="footer-desc">ร้านเสื้อผ้าออนไลน์คุณภาพ คัดสรรสินค้าจากแบรนด์ชั้นนำ<br>และนำเข้าตรงจากต่างประเทศ อัพเดทล็อคใหม่ทุกสัปดาห์</div>
+      <div class="footer-social">
+        <button class="social-btn">📘</button>
+        <button class="social-btn">📸</button>
+        <button class="social-btn">🎵</button>
+        <button class="social-btn">💬</button>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">เมนูหลัก</div>
+      <ul class="footer-links">
+        <li><a href="#">หน้าแรก</a></li>
+        <li><a href="#">ล็อคสินค้าทั้งหมด</a></li>
+        <li><a href="#">สินค้าใหม่</a></li>
+        <li><a href="#">สินค้าลดราคา</a></li>
+        <li><a href="#">วิธีการสั่งซื้อ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">บริการลูกค้า</div>
+      <ul class="footer-links">
+        <li><a href="#">ติดตามพัสดุ</a></li>
+        <li><a href="#">นโยบายการคืนสินค้า</a></li>
+        <li><a href="#">ขนาดและไซส์</a></li>
+        <li><a href="#">คำถามที่พบบ่อย</a></li>
+        <li><a href="#">ติดต่อเรา</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">ติดต่อเรา</div>
+      <ul class="footer-links">
+        <li><a href="#">📱 LINE: @maisonbrun</a></li>
+        <li><a href="#">📘 FB: Maison Brun</a></li>
+        <li><a href="#">📧 hello@maisonbrun.com</a></li>
+        <li><a href="#">⏰ จ–ส 9:00–20:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 MAISON BRUN. สงวนลิขสิทธิ์ทุกประการ</div>
+    <div class="footer-pay">
+      <span class="pay-badge">PromptPay</span>
+      <span class="pay-badge">บัตรเครดิต</span>
+      <span class="pay-badge">COD</span>
+      <span class="pay-badge">Installment</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const lots = {
+  lot1: {
+    label: 'LOT 01',
+    items: [
+      { name: 'เสื้อเชิ้ตผ้าลินิน Minimal', desc: 'ผ้าลินินนุ่มลื่น ระบายอากาศดี ทรงหลวมสบาย', price: '590', old: '790', sizes: ['S','M','L','XL'], emoji: '👔', badge: 'new', colors: '#e8d5b0,#c4a882,#8b6249' },
+      { name: 'เดรสสายเดี่ยว Boho', desc: 'ลายดอกไม้ละมุน ผ้า Rayon เบาบาง', price: '690', old: '', sizes: ['S','M','L'], emoji: '🌸', badge: 'hot', colors: '#f0e6d3,#d4a574' },
+      { name: 'เสื้อครอป Cotton', desc: 'ผ้า Cotton 100% ใส่สบายตลอดวัน', price: '390', old: '490', sizes: ['XS','S','M','L'], emoji: '👕', badge: '', colors: '#fff,#f5f0ea,#e8ddd0' },
+      { name: 'กางเกงขาบาน Wide Leg', desc: 'ทรงขาบานทันสมัย ผ้า Woven เนื้อดี', price: '750', old: '', sizes: ['S','M','L','XL'], emoji: '👖', badge: 'new', colors: '#d4c4b0,#8b7355' },
+      { name: 'เสื้อเชิ้ต Oversized', desc: 'ทรง Oversized ใส่กับกางเกงทรงไหนก็ดูดี', price: '490', old: '590', sizes: ['S','M','L'], emoji: '🧥', badge: '', colors: '#c9b99a,#fff' },
+      { name: 'เดรสยาว Midi Korean', desc: 'สไตล์เกาหลีแท้ เน้นเอว ซิปด้านหลัง', price: '850', old: '1050', sizes: ['S','M','L'], emoji: '👗', badge: 'hot', colors: '#6b4c35,#c4a882' },
+    ]
+  },
+  lot2: {
+    label: 'LOT 02',
+    items: [
+      { name: 'เดรสทำงาน Pencil Skirt', desc: 'ทรงดินสอเรียบหรู เหมาะสวมใส่ในออฟฟิศ', price: '990', old: '1290', sizes: ['S','M','L','XL'], emoji: '👔', badge: 'sale', colors: '#3d2b1f,#6b4c35' },
+      { name: 'เสื้อสูท Blazer หญิง', desc: 'ผ้า Polyester คุณภาพสูง ทรงสวย ใส่ทำงาน', price: '1290', old: '', sizes: ['S','M','L'], emoji: '🧥', badge: 'new', colors: '#8b6249,#c4a882,#fff' },
+      { name: 'กางเกงขายาวทำงาน', desc: 'ทรงตรง ผ้า Woven เรียบ ไม่ยับง่าย', price: '690', old: '890', sizes: ['S','M','L','XL'], emoji: '👖', badge: '', colors: '#2c1e14,#6b5a4e' },
+      { name: 'เดรสแขนยาว Business', desc: 'คอปกเรียบร้อย ดูดีมีสง่า', price: '1150', old: '', sizes: ['S','M','L'], emoji: '👗', badge: 'hot', colors: '#c9a96e,#3d2b1f' },
+      { name: 'เสื้อเชิ้ตทำงาน Classic', desc: 'ผ้า Oxford Shirt เรียบ สวมใส่ทุกโอกาส', price: '590', old: '790', sizes: ['S','M','L','XL'], emoji: '👕', badge: '', colors: '#fff,#e8ddd0,#c4a882' },
+      { name: 'กระโปรงจีบ A-Line', desc: 'กระโปรงจีบหน้า ผ้า Chiffon ลื่น สง่า', price: '790', old: '990', sizes: ['S','M','L'], emoji: '🌟', badge: 'sale', colors: '#ede8df,#c4a882' },
+    ]
+  },
+  lot3: {
+    label: 'LOT 03',
+    items: [
+      { name: 'เสื้อยืด Oversize Basic', desc: 'Cotton 100% ผ้านุ่ม ใส่ได้ทุกวัน ทุกโอกาส', price: '290', old: '', sizes: ['S','M','L','XL','XXL'], emoji: '👕', badge: '', colors: '#fff,#f0e6d3,#c4a882,#6b4c35' },
+      { name: 'กางเกง Jogger สบาย', desc: 'ผ้า Fleece นุ่ม ยืดหยุ่นดี ใส่อยู่บ้านหรือเดินเล่น', price: '390', old: '490', sizes: ['S','M','L','XL'], emoji: '🧘', badge: '', colors: '#8b7355,#c4a882,#ede8df' },
+      { name: 'เดรสคอกลม Casual', desc: 'ผ้า Knit เนื้อดี ใส่สบาย ดูดี', price: '550', old: '', sizes: ['XS','S','M','L'], emoji: '🌿', badge: 'new', colors: '#d4c4b0,#8b6249' },
+      { name: 'เสื้อแขนกุด Tank Top', desc: 'ใส่คู่กับกางเกง กระโปรง หรือทับเสื้อตัวอื่น', price: '250', old: '320', sizes: ['S','M','L'], emoji: '☀️', badge: '', colors: '#fff,#faf7f2,#e8d5b0' },
+      { name: 'กางเกงขาสั้น Cotton', desc: 'ผ้า Cotton เบา ระบายอากาศดี สีพาสเทล', price: '350', old: '', sizes: ['S','M','L','XL'], emoji: '🎯', badge: 'hot', colors: '#c9b99a,#e8d5b0' },
+      { name: 'เสื้อฮู้ดดี้ Hoodie', desc: 'ผ้า Fleece อุ่น มีฮู้ด ใส่สบายมาก', price: '590', old: '750', sizes: ['S','M','L','XL'], emoji: '🧡', badge: 'sale', colors: '#6b4c35,#c4a882,#ede8df' },
+      { name: 'เดรสลาย Striped', desc: 'ลายทางน่ารัก ผ้า Cotton เบา', price: '490', old: '', sizes: ['S','M','L'], emoji: '🌊', badge: '', colors: '#fff,#c4a882' },
+      { name: 'เสื้อคอตุรกี Knit', desc: 'ผ้า Knit เนื้อนุ่ม คอตุรกีสวยงาม', price: '450', old: '590', sizes: ['S','M','L'], emoji: '🧶', badge: '', colors: '#8b6249,#c4a882' },
+    ]
+  },
+  lot4: {
+    label: 'LOT 04',
+    items: [
+      { name: 'เดรสแฟนซี Sequin', desc: 'เลื่อมระยิบระยับ เหมาะสำหรับงานปาร์ตี้กลางคืน', price: '1590', old: '2100', sizes: ['S','M','L'], emoji: '✨', badge: 'sale', colors: '#c9a96e,#3d2b1f' },
+      { name: 'เดรสลูกไม้ Lace Midi', desc: 'ผ้าลูกไม้นำเข้า ทรงสวย หรูหรา', price: '1390', old: '', sizes: ['S','M','L'], emoji: '🌹', badge: 'hot', colors: '#fff,#f0e6d3' },
+      { name: 'เดรสผ้าไหม Satin', desc: 'ผ้าซาตินเลื่อมมัน ทรงเปิดไหล่', price: '1790', old: '2200', sizes: ['XS','S','M'], emoji: '💎', badge: 'new', colors: '#c9a96e,#8b6249,#3d2b1f' },
+      { name: 'เดรสยาวพรีเมียม Gown', desc: 'เดรสยาวชั้นแมสระดับพรีเมียม งานแต่งก็ใส่ได้', price: '2490', old: '3200', sizes: ['S','M','L'], emoji: '👑', badge: 'sale', colors: '#3d2b1f,#c9a96e' },
+    ]
+  },
+  lot5: {
+    label: 'LOT 05',
+    items: [
+      { name: 'เสื้อถัก Knit Sweater', desc: 'ผ้าถักเนื้อหนา อุ่นสบาย เหมาะเขาหรือ A/C เย็น', price: '790', old: '990', sizes: ['S','M','L','XL'], emoji: '🧶', badge: '', colors: '#8b6249,#c4a882,#ede8df' },
+      { name: 'เสื้อแขนยาว Thermal', desc: 'ผ้า Thermal กักเก็บความร้อน บางแต่อุ่น', price: '490', old: '', sizes: ['S','M','L'], emoji: '🌨️', badge: 'new', colors: '#6b4c35,#c4a882' },
+      { name: 'เสื้อคลุม Cardigan', desc: 'ผ้าถัก Cardigan ยาวพอดี ใส่กับทุก Outfit', price: '690', old: '890', sizes: ['S','M','L','XL'], emoji: '🧥', badge: '', colors: '#d4c4b0,#8b7355' },
+      { name: 'เสื้อกันหนาว Fleece', desc: 'Fleece ซิปหน้า อุ่นสบาย น้ำหนักเบา', price: '890', old: '1090', sizes: ['S','M','L','XL'], emoji: '❄️', badge: 'hot', colors: '#3d2b1f,#6b4c35' },
+    ]
+  },
+  lot6: {
+    label: 'SALE',
+    items: [
+      { name: 'เดรสลาย Floral ลด50%', desc: 'สต็อกเก่า ลดล้างสต็อก สภาพใหม่ 100%', price: '350', old: '700', sizes: ['S','M'], emoji: '🌺', badge: 'sale', colors: '#f0e6d3,#c4a882' },
+      { name: 'เสื้อเชิ้ตลด40%', desc: 'สินค้าตัวโชว์ ครบทุกไซส์ ลดพิเศษ', price: '354', old: '590', sizes: ['S','M','L','XL'], emoji: '🏷️', badge: 'sale', colors: '#fff,#e8ddd0' },
+      { name: 'กางเกง Palazzo ลด45%', desc: 'ผ้า Chiffon บาง ทรงขาบาน ปิดส่วนเกิน', price: '385', old: '700', sizes: ['S','M','L'], emoji: '💫', badge: 'sale', colors: '#c9b99a,#8b7355' },
+      { name: 'เสื้อสูท 2 ชิ้น ลด50%', desc: 'Set เสื้อสูท + กางเกง ราคาพิเศษ ชุดเดียวจบ', price: '750', old: '1500', sizes: ['S','M','L'], emoji: '🎁', badge: 'sale', colors: '#3d2b1f,#6b4c35' },
+      { name: 'เดรส Satin ลด35%', desc: 'สีโอลด์โรส เนื้อผ้าดี ไม่ยับง่าย', price: '910', old: '1400', sizes: ['XS','S','M'], emoji: '🌷', badge: 'sale', colors: '#c9a96e,#8b6249' },
+      { name: 'เสื้อ Hoodie ลด30%', desc: 'รุ่นเก่า ขายต่อ ยังสวยใหม่อยู่เลย', price: '413', old: '590', sizes: ['S','M','L','XL'], emoji: '❤️', badge: 'sale', colors: '#6b4c35,#c4a882' },
+    ]
+  }
+};
+
+// ==================== RENDER ====================
+let cartCount = 0;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast(`🛍️ "${name}" เพิ่มลงตะกร้าแล้ว!`);
+}
+
+function renderGrid(containerId, items, lotLabel) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  grid.innerHTML = items.map((item, i) => `
+    <div class="product-card">
+      <div class="card-img" style="background: linear-gradient(145deg, ${item.colors.split(',')[0] || '#ede8df'}, ${item.colors.split(',')[1] || '#c4a882'});">
+        <div class="card-img-inner">${item.emoji}</div>
+        ${item.badge === 'new' ? '<span class="badge badge-new">NEW</span>' : ''}
+        ${item.badge === 'hot' ? '<span class="badge badge-hot">🔥 HOT</span>' : ''}
+        ${item.badge === 'sale' ? '<span class="badge badge-sale">SALE</span>' : ''}
+        <span class="badge-lot">${lotLabel}</span>
+        <button class="wishlist-btn" title="บันทึกรายการโปรด">🤍</button>
+      </div>
+      <div class="card-body">
+        <div class="card-lot">${lotLabel}</div>
+        <div class="card-name">${item.name}</div>
+        <div class="card-desc">${item.desc}</div>
+        <div class="card-sizes">${item.sizes.map(s => `<span class="size-tag">${s}</span>`).join('')}</div>
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-now">฿${parseInt(item.price).toLocaleString()}</span>
+            ${item.old ? `<span class="price-old">฿${parseInt(item.old).toLocaleString()}</span>` : ''}
+          </div>
+          <button class="add-cart" onclick="addToCart('${item.name}')">+ ใส่ตะกร้า</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Render all lots
+renderGrid('lot1-grid', lots.lot1.items, lots.lot1.label);
+renderGrid('lot2-grid', lots.lot2.items, lots.lot2.label);
+renderGrid('lot3-grid', lots.lot3.items, lots.lot3.label);
+renderGrid('lot4-grid', lots.lot4.items, lots.lot4.label);
+renderGrid('lot5-grid', lots.lot5.items, lots.lot5.label);
+renderGrid('lot6-grid', lots.lot6.items, lots.lot6.label);
+</script>
+</body>
+</html>
